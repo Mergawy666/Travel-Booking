@@ -1,0 +1,14 @@
+### GET /  (page)
+200 text/html; charset=utf-8
+### GET /js/main.js
+200 text/javascript; charset=utf-8
+### valid booking
+HTTP/1.0 201 Created
+Location: /api/bookings/1
+{"ok": true, "booking": {"id": 1, "trip_id": 1, "destination": "Santorini", "depart_date": "2027-01-12", "name": "Amira Hassan", "email": "amira@example.com", "travelers": 2, "total": 2900, "status": "pending", "created_at": 1797186275}}
+### invalid booking
+HTTP/1.0 422 Unprocessable Entity
+{"ok": false, "code": "VALIDATION_FAILED", "message": "Please fix the highlighted fields.", "fields": {"name": "Name must be 2-60 characters.", "email": "Enter a valid email address.", "travelers": "Travelers must be a whole number from 1 to 6."}}
+### restart server
+### read after restart
+{"ok": true, "bookings": [{"id": 1, "trip_id": 1, "destination": "Santorini", "depart_date": "2027-01-12", "name": "Amira Hassan", "email": "amira@example.com", "travelers": 2, "total": 2900, "status": "pending", "created_at": 1797186275}]}

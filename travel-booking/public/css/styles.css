@@ -1,0 +1,51 @@
+/* styles.css - mobile-first: one column by default, two columns on wide screens. */
+* { box-sizing: border-box; }   /* width includes padding + border (Lecture 3) */
+:root { --ink:#17374f; --muted:#5f6e78; --line:#d9e0e4; --brand:#0b6e8a; --brand-dark:#084f64;
+        --bg:#f5f8fa; --ok:#1c7a3e; --warn:#89520b; --bad:#b3261e; }
+body { margin:0; font-family:system-ui, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+header { background:var(--brand); color:#fff; padding:1.25rem 1rem; }
+header h1 { margin:0; } header p { margin:.25rem 0 0; }
+main { display:grid; gap:1.5rem; padding:1rem; max-width:72rem; margin:0 auto; }
+footer { text-align:center; color:var(--muted); padding:1rem; font-size:.9rem; }
+h2 { margin-top:0; }
+
+/* Keyboard users must always see where focus is */
+:focus-visible { outline:3px solid #f2a900; outline-offset:2px; }
+.skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; background:#fff; padding:.5rem; z-index:5; }
+
+/* Form controls */
+label { display:block; font-weight:600; margin-top:.75rem; }
+input, select { width:100%; padding:.55rem; border:1px solid #8a99a3; border-radius:.5rem; font:inherit; background:#fff; }
+button { margin-top:.75rem; padding:.6rem 1rem; border:0; border-radius:.5rem; background:var(--brand);
+         color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+button:hover { background:var(--brand-dark); }
+button.secondary { background:#fff; color:var(--brand); border:1px solid var(--brand); }
+button.danger { background:var(--bad); }
+.error { display:block; color:var(--bad); font-size:.9rem; min-height:1.1rem; }
+.preview { font-weight:600; }
+.ok { color:var(--ok); } .fail { color:var(--bad); }
+
+/* Filters + trip cards (Grid) */
+.filters { display:grid; gap:.5rem; grid-template-columns:1fr; align-items:end; }
+.cards, .bookings { list-style:none; padding:0; margin:0; display:grid; gap:1rem; }
+.cards { grid-template-columns:repeat(auto-fill, minmax(15rem, 1fr)); }
+.card, .panel, .booking { background:#fff; border:1px solid var(--line); border-radius:.85rem; padding:1rem; }
+.card h3, .booking h3 { margin:.1rem 0; }
+.meta { color:var(--muted); font-size:.9rem; margin:.15rem 0; }
+.price { font-size:1.2rem; font-weight:700; }
+.tag { text-transform:capitalize; font-size:.8rem; background:#e6f2f6; padding:.1rem .5rem; border-radius:1rem; }
+.low { color:var(--warn); font-weight:600; }
+
+/* Status badges (colour is never the only signal: the text is shown too) */
+.badge { display:inline-block; padding:.1rem .6rem; border-radius:1rem; font-weight:700; font-size:.85rem; }
+.badge.pending { background:#fff0cd; color:var(--warn); }
+.badge.approved { background:#dff3e5; color:var(--ok); }
+.badge.cancelled { background:#f1f1f1; color:var(--muted); }
+.actions { display:flex; gap:.5rem; flex-wrap:wrap; }
+
+/* Wider screens: trips on the left, forms on the right */
+@media (min-width: 50rem) {
+  main { grid-template-columns:2fr 1fr; align-items:start; }
+  .filters { grid-template-columns:2fr 1fr 1fr auto; }
+  aside { position:sticky; top:1rem; display:grid; gap:1rem; }
+}

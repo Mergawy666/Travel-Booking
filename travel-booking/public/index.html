@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wanderly - Travel Booking</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script> <!-- modules are deferred automatically -->
+</head>
+<body>
+  <a class="skip" href="#trips-heading">Skip to trips</a>
+  <header>
+    <h1>Wanderly</h1>
+    <p>Find a trip, book it, and track its approval.</p>
+  </header>
+
+  <main>
+    <!-- J1: browse / search / filter -->
+    <section aria-labelledby="trips-heading">
+      <h2 id="trips-heading">Find a trip</h2>
+      <form id="filter-form" class="filters" role="search">
+        <div><label for="f-search">Destination or country</label>
+          <input id="f-search" name="search" type="search" maxlength="40" placeholder="e.g. Japan"></div>
+        <div><label for="f-category">Category</label>
+          <select id="f-category" name="category">
+            <option value="all">All</option><option value="beach">Beach</option><option value="city">City</option>
+            <option value="adventure">Adventure</option><option value="culture">Culture</option>
+          </select></div>
+        <div><label for="f-price">Max price per person (USD)</label>
+          <input id="f-price" name="maxPrice" type="number" min="0" step="50" placeholder="any"></div>
+        <button type="button" id="clear-filters">Clear</button>
+      </form>
+      <p id="trip-count" role="status"></p>
+      <ul id="trip-list" class="cards"></ul>
+    </section>
+
+    <aside>
+      <!-- J2: create a booking -->
+      <section aria-labelledby="book-heading" class="panel">
+        <h2 id="book-heading">Book a trip</h2>
+        <form id="booking-form">
+          <label for="trip">Trip</label>
+          <select id="trip" name="trip_id" required aria-describedby="err-trip_id"></select>
+          <span class="error" id="err-trip_id"></span>
+
+          <label for="name">Full name</label>
+          <input id="name" name="name" required minlength="2" maxlength="60" autocomplete="name" aria-describedby="err-name">
+          <span class="error" id="err-name"></span>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required maxlength="120" autocomplete="email" aria-describedby="err-email">
+          <span class="error" id="err-email"></span>
+
+          <label for="travelers">Travelers (1-6)</label>
+          <input id="travelers" name="travelers" type="number" min="1" max="6" value="1" required aria-describedby="err-travelers">
+          <span class="error" id="err-travelers"></span>
+
+          <p id="price-preview" class="preview"></p>
+          <button type="submit">Request booking</button>
+          <p id="form-message" role="status"></p>
+        </form>
+      </section>
+
+      <!-- J3: review status / cancel / delete -->
+      <section aria-labelledby="mine-heading" class="panel">
+        <h2 id="mine-heading">My bookings</h2>
+        <form id="lookup-form">
+          <label for="lookup-email">Email used for booking</label>
+          <input id="lookup-email" type="email" required maxlength="120">
+          <button type="submit">Show my bookings</button>
+        </form>
+        <p id="lookup-message" role="status"></p>
+        <ul id="booking-list" class="bookings"></ul>
+      </section>
+    </aside>
+  </main>
+  <footer><p>Demo project with made-up trips. No real payments or bookings.</p></footer>
+</body>
+</html>
